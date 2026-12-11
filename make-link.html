@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Make a customer link | FIXALL Remodeling</title>
+<style>
+body{margin:0;font:20px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#1b2647;background:#f3f6fb}
+.w{max-width:620px;margin:0 auto;padding:20px 16px 60px}
+img{height:70px}h1{font-size:28px;margin:10px 0 4px}p{color:#5d6785;margin:0 0 10px}
+label{display:block;font-weight:700;margin:16px 0 4px}small{font-weight:400;color:#5d6785}
+input,select{width:100%;font:inherit;padding:13px;border:2px solid #d5dcea;border-radius:12px;background:#fff}
+#link{margin-top:22px;background:#fff;border:2px dashed #45a5dc;border-radius:12px;padding:14px;word-break:break-all;font-size:17px}
+button{font:inherit;font-weight:800;font-size:21px;width:100%;margin-top:12px;padding:16px;border:0;border-radius:14px;background:#ff6fb5;color:#fff;cursor:pointer}
+a.b{display:block;text-align:center;margin-top:14px;font-weight:700;color:#0b62b8}
+</style></head><body><div class="w">
+<img src="logo.png" alt="FIXALL Remodeling"><h1>Make a customer link</h1><p>Team only. Fill in the boxes, then copy the link and text or email it to the customer.</p>
+<label>Customer first name</label><input id="n" autocomplete="off">
+<label>Job #</label><input id="j" autocomplete="off">
+<label>Which bathroom</label><input id="b" placeholder="Example: hall bathroom" autocomplete="off">
+<label>Vanity width <small>(optional: shows only vanities that fit)</small></label>
+<select id="vw"><option value="">Not set</option><option>24</option><option>30</option><option>36</option><option>48</option><option>60</option></select>
+<label>Tub <small>(optional)</small></label>
+<select id="tub"><option value="">Not set</option><option value="no">No tub</option><option value="60">Tub, 60 in</option></select>
+<div id="link"></div><button id="copy">Copy link</button><a class="b" id="open" target="_blank">Open it to check</a>
+</div><script>
+const ids=["n","j","b","vw","tub"], $=i=>document.getElementById(i);
+function make(){const q=new URLSearchParams();ids.forEach(i=>{const v=$(i).value.trim();if(v)q.set(i,v)});
+const u=new URL("./",location.href).href+(q.toString()?"?"+q:"");$("link").textContent=u;$("open").href=u;return u}
+ids.forEach(i=>$(i).addEventListener("input",make));make();
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(make());$("copy").textContent="Copied!"}catch(e){$("copy").textContent="Press and hold the link to copy"}setTimeout(()=>$("copy").textContent="Copy link",2000)};
+</script></body></html>
